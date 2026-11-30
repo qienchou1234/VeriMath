@@ -1,0 +1,27 @@
+数学智能体期末大作业 · 周心泉（10241510403）
+
+一、Poster
+截止：11 月 8 日 24:00
+邮箱：verymath_agent@163.com
+邮件名：数学智能体期末大作业+周心泉
+附件：数学智能体期末大作业+周心泉+poster.pdf
+规格：竖版 A1（594 × 841 mm，1:√2），矢量 PDF，含团队名称/成员/学号
+
+二、汇总作业
+截止：11 月 30 日
+提交：GitHub 仓库链接（README 描述 agent）
+邮箱：verymath_agent@163.com
+邮件名：数学智能体期末大作业+周心泉
+仓库：C:\Users\zhoux\Desktop\VeriMath（上传步骤见 docs/GitHub上传步骤.md）
+
+三、项目材料
+- 项目说明：数学智能体期末大作业+周心泉+项目说明.pdf
+- 项目简介：数学智能体期末大作业+周心泉+项目简介.pdf
+- 代码目录：C:\Users\zhoux\Desktop\VeriMath
+- 演示：双击 demo.bat，或运行 python -m verimath demo
+
+四、演示前检查
+1. 安装依赖：pip install -r requirements.txt
+2. 跑测试：python -m unittest discover -s tests -v（15 个）
+3. 跑演示：python -m verimath demo（4 个正确示例 + 1 个错误注入）
+4. 跑基准：python -m verimath benchmark（37 题 + 95 个注入错误）

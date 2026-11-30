@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>VeriMath Poster</title>
+<style>
+  :root {
+    --surface: #fcfcfb;
+    --ink: #0b0b0b;
+    --ink-2: #52514e;
+    --muted: #898781;
+    --line: #e1e0d9;
+    --blue: #2a78d6;
+    --navy: #1f3864;
+    --good: #0ca30c;
+    --bad: #d03b3b;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  @page { size: 594mm 841mm; margin: 0; }
+  html, body { margin: 0; padding: 0; background: var(--surface); }
+  body { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color: var(--ink); }
+
+  .poster {
+    width: 594mm; height: 841mm;
+    padding: 23.71mm 16mm 8mm;
+    display: flex; flex-direction: column;
+    background: var(--surface);
+  }
+
+  /* ---------- header ---------- */
+  header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 13.54mm; padding-bottom: 10.16mm;
+    border-bottom: 2.2pt solid var(--navy);
+  }
+  .eyebrow {
+    font-size: 23.05pt; letter-spacing: 2.2pt; color: var(--blue);
+    text-transform: uppercase; font-weight: 700; margin-bottom: 3.39mm;
+  }
+  h1 {
+    font-size: 122.91pt; line-height: 0.95; margin: 0;
+    color: var(--navy); letter-spacing: -1pt;
+  }
+  .subtitle { font-size: 46.09pt; font-weight: 700; margin-top: 5.08mm; color: var(--ink); }
+  .tagline { font-size: 27.86pt; color: var(--ink-2); margin-top: 3.39mm; }
+  .team-card {
+    min-width: 189.67mm; padding: 7.62mm 5mm;
+    border: 0.6pt solid var(--line); border-radius: 4.23mm;
+    background: var(--card); font-size: 23.05pt; line-height: 1.65; color: var(--ink-2);
+  }
+  .team-card .team-name { font-size: 24.97pt; color: var(--ink); margin-bottom: 1.70mm; }
+  .team-card strong { color: var(--navy); }
+  .team-card .id { font-variant-numeric: tabular-nums; }
+
+  /* ---------- columns ---------- */
+  .main {
+    flex: 1;
+    display: grid; grid-template-columns: 1fr 1.08fr 1fr;
+    gap: 13.54mm; margin-top: 10.16mm; min-height: 0;
+  }
+  .col { display: flex; flex-direction: column; justify-content: space-between; gap: 8.47mm; min-width: 0; }
+
+  .section { margin: 0; }
+  .section h2 {
+    font-size: 38.41pt; line-height: 1.1; color: var(--navy);
+    margin: 0 0 3mm; padding-bottom: 2.71mm;
+    border-bottom: 1pt solid var(--blue);
+  }
+  .section h2 .num {
+    display: inline-block; color: var(--blue); font-size: 28.80pt;
+    margin-right: 4.23mm; vertical-align: 1.5pt;
+  }
+  p { font-size: 25.93pt; line-height: 1.5; margin: 0 0 2.5mm; color: var(--ink); }
+  ul { margin: 0; padding-left: 8.47mm; }
+  li { font-size: 25.35pt; line-height: 1.45; margin-bottom: 1.86mm; color: var(--ink); }
+  li::marker { color: var(--blue); }
+  .small { font-size: 21.13pt; line-height: 1.45; color: var(--ink-2); }
+
+  .card {
+    background: var(--card); border: 0.6pt solid var(--line);
+    border-radius: 4.23mm; padding: 6.77mm 4.5mm;
+  }
+
+  /* ---------- checkability ---------- */
+  .check-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3.39mm; margin-top: 5.08mm;
+  }
+  .check {
+    font-size: 20.74pt; line-height: 1.35; color: var(--ink-2);
+    padding: 3.73mm 2.5mm; background: #f4f8fe;
+    border-left: 2.2pt solid var(--blue); border-radius: 2.03mm;
+  }
+  .check b { color: var(--ink); }
+
+  /* ---------- pipeline ---------- */
+  .pipeline { display: flex; flex-direction: column; align-items: stretch; }
+  .node {
+    border: 0.7pt solid var(--line); border-left: 3pt solid var(--blue);
+    background: var(--card); border-radius: 3.05mm;
+    padding: 4.41mm 3mm; font-size: 23.05pt; font-weight: 700; color: var(--ink);
+    text-align: center;
+  }
+  .node.accent { border-left-color: var(--navy); background: #eef3fb; }
+  .arrow { text-align: center; color: var(--blue); font-size: 24.97pt; line-height: 1.1; margin: 1.02mm 0; }
+  .branch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3.39mm; margin-top: 3.39mm;
+  }
+  .branch-row {
+    font-size: 19.97pt; line-height: 1.35; color: var(--ink-2);
+    padding: 3.39mm; border-radius: 2.03mm; background: #f4f8fe;
+  }
+  .branch-row .ok { color: var(--good); font-weight: 700; }
+  .branch-row .fail { color: var(--bad); font-weight: 700; }
+
+  /* ---------- table ---------- */
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    font-size: 20.36pt; line-height: 1.32; text-align: left;
+    padding: 2.88mm 1.8mm; border-bottom: 0.5pt solid var(--line);
+    vertical-align: top;
+  }
+  th { color: var(--navy); font-size: 20.74pt; border-bottom: 1pt solid var(--blue); }
+  td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+
+  /* ---------- error injection ---------- */
+  .inject .line {
+    font-size: 21.13pt; line-height: 1.45; padding: 2.71mm 2mm;
+    border-radius: 1.70mm; margin-bottom: 2.38mm; font-family: "Cambria Math", "Microsoft YaHei", sans-serif;
+  }
+  .inject .ok-line { background: #eef7ee; border-left: 2.5pt solid var(--good); }
+  .inject .bad-line { background: #fceeee; border-left: 2.5pt solid var(--bad); }
+  .checks { display: flex; flex-direction: column; gap: 1.70mm; margin-top: 3.39mm; }
+  .check-line { font-size: 19.78pt; color: var(--ink-2); line-height: 1.35; }
+  .check-line .x { color: var(--bad); font-weight: 700; margin-right: 2.03mm; }
+  .check-line .ok { color: var(--good); font-weight: 700; margin-right: 2.03mm; }
+  .badge {
+    display: inline-block; margin-top: 3.73mm; padding: 2.38mm 3mm;
+    background: var(--bad); color: #fff; font-size: 20.17pt; font-weight: 700;
+    border-radius: 13.54mm;
+  }
+
+  /* ---------- stats ---------- */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 5.08mm; margin-bottom: 5.08mm; }
+  .stat {
+    background: var(--card); border: 0.6pt solid var(--line);
+    border-radius: 3.73mm; padding: 5.08mm 3.2mm;
+  }
+  .stat .value { font-size: 51.85pt; font-weight: 800; color: var(--navy); line-height: 1.05; }
+  .stat .label { font-size: 18.82pt; color: var(--ink-2); margin-top: 1.70mm; line-height: 1.3; }
+  .chart { width: 100%; margin-top: 1.70mm; }
+  .chart img { width: 100%; display: block; }
+
+  /* ---------- scope / run ---------- */
+  .scope-list { margin: 0; padding-left: 7.62mm; }
+  .scope-list li { font-size: 21.89pt; margin-bottom: 2.03mm; }
+  .yes { color: var(--good); font-weight: 700; }
+  .no { color: var(--bad); font-weight: 700; }
+  code {
+    font-family: Consolas, "Microsoft YaHei", monospace;
+    font-size: 19.78pt; background: #f1f0ec; padding: 0.84mm 1.2mm; border-radius: 1.70mm;
+  }
+  .run-block {
+    background: #f4f8fe; border-left: 3pt solid var(--blue);
+    padding: 4.74mm 3mm; border-radius: 2.54mm; font-size: 20.17pt; line-height: 1.6;
+  }
+
+
+  .takeaway {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 6mm; margin-top: 6mm; padding: 5mm 6mm;
+    background: #eef3fb; border-top: 2pt solid var(--blue);
+    border-bottom: 0.8pt solid var(--line);
+  }
+  .takeaway div { font-size: 21pt; color: var(--ink-2); }
+  .takeaway b { color: var(--navy); }
+
+  footer {
+    margin-top: 8.47mm; padding-top: 5.08mm; border-top: 0.8pt solid var(--line);
+    display: flex; justify-content: space-between;
+    font-size: 18.24pt; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <header>
+    <div>
+      <div class="eyebrow">数学智能体 · 期末大作业 · 2026</div>
+      <h1>VeriMath</h1>
+      <div class="subtitle">一个会自我验算的数学解题 Agent</div>
+      <div class="tagline">先验算，再交卷。每个答案都要经过符号检验与数值检验。</div>
+    </div>
+    <div class="team-card">
+      <div class="team-name">团队名称：<strong>VeriMath</strong></div>
+      <div>成员：<strong>周心泉</strong></div>
+      <div class="id">学号：10241510403</div>
+      <div>华东师范大学 · 数学科学学院</div>
+      <div>日期：2026.11</div>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <!-- ================= column 1 ================= -->
+    <div class="col">
+
+      <section class="section">
+        <h2><span class="num">01</span>问题：会算错，不自知</h2>
+        <ul>
+          <li><b>答案看似合理但实际错误</b>：推导流畅，最后一步符号或系数写错。</li>
+          <li><b>不会自我检查</b>：模型很少主动代回、求导或做数值验证。</li>
+          <li><b>缺少可靠性评测</b>：只展示“做对几题”，不展示“能否发现做错”。</li>
+        </ul>
+        <p style="margin-top: 5.08mm">数学的优势是答案可以被独立检查。VeriMath 把“验证”放进 agent 主循环，而不是最后附一句“仅供参考”。</p>
+        <div class="check-grid">
+          <div class="check"><b>导数</b><br>数值差分对照</div>
+          <div class="check"><b>积分</b><br>求导回代 / 数值积分</div>
+          <div class="check"><b>方程</b><br>解代回 + 查漏根</div>
+          <div class="check"><b>特征值</b><br>迹、行列式、重数</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2><span class="num">02</span>方法：验证优先的循环</h2>
+        <div class="pipeline">
+          <div class="node">题目文本</div>
+          <div class="arrow">↓</div>
+          <div class="node">解析 / 规划（规则 + 可选 LLM）</div>
+          <div class="arrow">↓</div>
+          <div class="node">SymPy 工具层：diff / integrate / limit / solve / det / eigenvals / linsolve</div>
+          <div class="arrow">↓</div>
+          <div class="node accent">验证层：符号恒等 + 数值抽样</div>
+          <div class="branch">
+            <div class="branch-row"><span class="ok">通过</span> → 输出验证报告<br>逐项 PASS / FAIL + 置信度</div>
+            <div class="branch-row"><span class="fail">失败</span> → 换策略重试<br>manual / risch / 单侧极限 / solveset，≤3 次</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2><span class="num">03</span>实现栈</h2>
+        <ul class="scope-list">
+          <li>Python 3.12 + SymPy 1.13 + NumPy + mpmath</li>
+          <li>CLI（argparse）+ Streamlit 可视化界面</li>
+          <li>可选 LLM：OpenAI 兼容接口，默认离线运行</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2><span class="num">04</span>Agent 与 CAS 的区别</h2>
+        <table>
+          <thead>
+            <tr><th>传统 CAS</th><th>VeriMath</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>直接给结果</td><td>解析 → 选策略 → 验证 → 修复</td></tr>
+            <tr><td>失败即报错</td><td>换策略重试，保留每次验证记录</td></tr>
+            <tr><td>没有可靠性指标</td><td>错误注入 benchmark + 置信度</td></tr>
+          </tbody>
+        </table>
+        <ul class="scope-list" style="margin-top:3.5mm">
+          <li><b>验证是控制流：</b>验证失败不是异常，而是触发换策略。</li>
+          <li><b>LLM 不决定答案：</b>只做解析与讲解，答案由工具算、验证器查。</li>
+          <li><b>离线可复现：</b>没有 API key 也能完整运行。</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- ================= column 2 ================= -->
+    <div class="col">
+
+      <section class="section">
+        <h2><span class="num">05</span>验证策略：充分 + 完备</h2>
+        <table>
+          <thead>
+            <tr><th>题型</th><th>主检查</th><th>完备性</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>求导</td><td>符号恒等 + 数值差分</td><td>导数唯一</td></tr>
+            <tr><td>不定积分</td><td>求导回代 + 数值求导</td><td>兼容 +C</td></tr>
+            <tr><td>定积分</td><td>结果封闭 + 数值积分</td><td>—</td></tr>
+            <tr><td>极限</td><td>符号复核 + 左右数值逼近</td><td>—</td></tr>
+            <tr><td>解方程</td><td>逐个代回为 0</td><td>多项式除法查漏</td></tr>
+            <tr><td>行列式</td><td>Berkowitz 重算 + NumPy</td><td>—</td></tr>
+            <tr><td>特征值</td><td>det(A−λI)=0</td><td>重数/迹/行列式</td></tr>
+            <tr><td>线性方程组</td><td>代回 Ax=b</td><td>秩相容性/唯一解</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2><span class="num">06</span>错误注入：抓错能力</h2>
+        <div class="card inject">
+          <div class="line ok-line">正确：∫x²sin x dx = −x²cos x + 2x sin x + 2cos x</div>
+          <div class="line bad-line">注入：−x²cos x + <b>x sin x</b> + 2cos x　（2x→x）</div>
+          <div class="checks">
+            <div class="check-line"><span class="x">✗</span>求导回代：d/dx(F) − f = −x cos x − sin x</div>
+            <div class="check-line"><span class="x">✗</span>数值求导：最大相对误差 8.97×10⁻¹</div>
+          </div>
+          <div class="badge">验证器检出 · 95 / 95</div>
+        </div>
+        <p class="small" style="margin-top: 5.08mm">对每个正确结果故意取负、加 1、乘 2、漏解、漏特征值、改错解分量，再让验证器判断。测的是“抓错能力”，不是“能解多难的题”。</p>
+      </section>
+
+      <section class="section">
+        <h2><span class="num">07</span>一个正确案例</h2>
+        <div class="card inject">
+          <div class="line ok-line">题目：d/dx (x³ + sin x)</div>
+          <div class="line ok-line">结果：3x² + cos x</div>
+          <div class="checks">
+            <div class="check-line"><span class="ok">✓</span>符号恒等：diff(f) − 候选 = 0</div>
+            <div class="check-line"><span class="ok">✓</span>数值差分：6 个点，最大相对误差 5.79×10⁻¹¹</div>
+          </div>
+          <div class="badge" style="background: var(--good)">两项检查全部通过</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2><span class="num">08</span>评测协议</h2>
+        <ul class="scope-list">
+          <li>37 道题，7 类题型，每题独立标准答案</li>
+          <li>95 个注入错误：取负、加 1、乘 2、漏解、漏特征值、改错分量</li>
+          <li>15 个单元测试：解析、求解、验证、基准完整性</li>
+          <li>指标：求解准确率、验证通过率、错误检出率、耗时</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- ================= column 3 ================= -->
+    <div class="col">
+
+      <section class="section">
+        <h2><span class="num">09</span>结果</h2>
+        <div class="stats">
+          <div class="stat"><div class="value">37/37</div><div class="label">求解准确率<br>37 道基准题</div></div>
+          <div class="stat"><div class="value">95/95</div><div class="label">错误注入检出率<br>全部检出</div></div>
+          <div class="stat"><div class="value">15/15</div><div class="label">单元测试通过<br>解析 / 求解 / 验证</div></div>
+          <div class="stat"><div class="value">2.3s</div><div class="label">全量基准耗时<br>离线、本机</div></div>
+        </div>
+        <div class="chart"><img src="fig_coverage.svg" alt="基准题按题型分布"></div>
+      </section>
+
+      <section class="section">
+        <h2><span class="num">10</span>范围与边界</h2>
+        <ul class="scope-list">
+          <li><span class="yes">支持</span>：求导、积分（不定/定）、极限、解方程、行列式、特征值、线性方程组。</li>
+          <li><span class="no">不做</span>：微分方程、级数敛散性、形式化证明、竞赛压轴题。</li>
+          <li><b>不是形式化证明器</b>：验证答案/解集正确，不验证每一步推理合法。</li>
+          <li><b>数值有盲区</b>：以符号检验为主、数值为辅；不是“任意题 100%”。</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2><span class="num">11</span>复现</h2>
+        <div class="run-block">
+          <div><code>python -m verimath demo</code>　正常求解 + 错误注入</div>
+          <div><code>python -m verimath benchmark</code>　37 题 + 95 个注入错误</div>
+          <div><code>streamlit run app.py</code>　可视化界面</div>
+        </div>
+        <p class="small" style="margin-top: 5.08mm">代码 / 报告：GitHub 仓库于 11/30 前上传；本机目录 <code>Desktop/VeriMath</code>。</p>
+      </section>
+
+      <section class="section">
+        <h2><span class="num">12</span>后续计划</h2>
+        <ul class="scope-list">
+          <li><b>11/08</b>　Poster PDF 提交</li>
+          <li><b>11/12</b>　期末汇报：现场 demo + 讲解</li>
+          <li><b>11/30</b>　GitHub 仓库 + README 最终版</li>
+          <li>扩展：60 题 benchmark、LLM 解析、错误定位</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2><span class="num">13</span>工作分解</h2>
+        <ul class="scope-list">
+          <li><b>设计：</b>题型范围、验证策略、评测协议</li>
+          <li><b>实现：</b>parser / tools / verifier / agent / CLI / Streamlit</li>
+          <li><b>评测：</b>37 题基准、95 个错误注入、15 个测试</li>
+          <li><b>呈现：</b>海报、汇报、README、GitHub</li>
+        </ul>
+      </section>
+
+    </div>
+
+  </div>
+
+
+  <section class=takeaway>
+    <div><b>验证优先</b>　失败不是异常，而是换策略的信号</div>
+    <div><b>双通道</b>　符号恒等 + 数值抽样，互相独立</div>
+    <div><b>可量化</b>　95/95 注入错误全部检出</div>
+  </section>
+
+  <footer>
+    <div>华东师范大学 · 数学科学学院 · 数学智能体期末大作业</div>
+    <div>VeriMath · 周心泉 · 10241510403 · 2026.11</div>
+  </footer>
+
+</div>
+</body>
+</html>
